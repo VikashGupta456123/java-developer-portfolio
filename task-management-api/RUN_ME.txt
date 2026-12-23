@@ -1,0 +1,44 @@
+TASK MANAGEMENT API - ALL-IN-ONE RUN GUIDE
+
+Requirements:
+- Windows
+- JDK 17 or newer
+- Internet access on first Maven run
+
+Run:
+1. Open PowerShell in this task-management-api folder.
+2. Run:
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\run.ps1
+
+The application starts at:
+http://localhost:8080
+
+Credentials:
+- USER  : user / password
+- ADMIN : admin / admin
+
+API examples:
+
+Create a project (PowerShell / ADMIN):
+Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:8080/api/projects" `
+  -Headers @{Authorization="Basic "+[Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("admin:admin"))} `
+  -ContentType "application/json" `
+  -Body '{"name":"Website","description":"Portfolio work"}'
+
+List projects (USER):
+Invoke-RestMethod -Uri "http://localhost:8080/api/projects" `
+  -Headers @{Authorization="Basic "+[Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("user:password"))}
+
+Create task for project 1 (ADMIN):
+Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:8080/api/projects/1/tasks" `
+  -Headers @{Authorization="Basic "+[Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("admin:admin"))} `
+  -ContentType "application/json" `
+  -Body '{"title":"Create README","description":"Document setup"}'
+
+Update task status (USER):
+Invoke-RestMethod -Method Patch `
+  -Uri "http://localhost:8080/api/tasks/1/status?status=IN_PROGRESS" `
+  -Headers @{Authorization="Basic "+[Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("user:password"))}
