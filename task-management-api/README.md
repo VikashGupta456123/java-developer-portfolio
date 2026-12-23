@@ -11,6 +11,17 @@ cd task-management-api
 
 The API runs at `http://localhost:8080`.
 
+## Demo login
+
+After startup, open `http://localhost:8080/login.html`.
+
+This is a demo-only login page for the included API accounts:
+
+- `user / password`
+- `admin / admin`
+
+Do not enter real or reused passwords. On successful login, the demo dashboard loads projects from `/api/projects`. The login page and dashboard are static demo UI; they are not a production authentication system.
+
 ## Credentials
 
 | Role | Username | Password |
@@ -48,3 +59,18 @@ curl -u user:password -X PATCH "http://localhost:8080/api/tasks/1/status?status=
 ```
 
 Valid statuses: `TODO`, `IN_PROGRESS`, `DONE`.
+
+## Library Management System console code
+
+The Library Management System from the supplied Java code is included at:
+
+`src/main/java/com/vikash/taskapi/library/LibraryManagementSystem.java`
+
+Create the MySQL schema using `library_schema.sql`, then set environment variables without putting the password in source code:
+
+```powershell
+$env:LIBRARY_DB_URL = "jdbc:mysql://localhost:3306/library_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:LIBRARY_DB_USER = "root"
+$env:LIBRARY_DB_PASSWORD = "your_local_mysql_password"
+.\mvnw.cmd exec:java "-Dexec.mainClass=com.vikash.taskapi.library.LibraryManagementSystem"
+```
