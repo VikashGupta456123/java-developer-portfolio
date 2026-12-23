@@ -1,0 +1,11 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# .NET/Python scratch (if added locally)
+__pycache__/
+.venv/
+bin/
+obj/

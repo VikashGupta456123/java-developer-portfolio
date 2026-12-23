@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Portfolio of a Java developer.">
+  <title>Java Developer Portfolio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Go to home" data-profile="initials">VG<span>.</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> Available for opportunities</p>
+        <h1>Building reliable software with <em>Java.</em></h1>
+        <p class="hero-text" data-profile="intro">Java developer portfolio.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View my work</a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="code-card" aria-label="Java code example">
+        <div class="window-bar"><i></i><i></i><i></i><span>Developer.java</span></div>
+        <pre><code><span class="purple">public class</span> <span class="yellow">Developer</span> {
+  <span class="purple">public static void</span> <span class="blue">main</span>(
+    String[] args
+  ) {
+    Developer me =
+      <span class="purple">new</span> Developer(
+        <span class="green">"Vikash"</span>,
+        <span class="green">"Java"</span>
+      );
+    me.build();
+  }
+}</code></pre>
+        <div class="status"><span></span> Java 21</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p>01 / About</p>
+        <h2>Code that solves real problems.</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead">I turn ideas into secure, maintainable applications.</p>
+        <div>
+          <p>I enjoy working across the full development lifecycle—from understanding requirements and designing APIs to writing clean code and deploying services.</p>
+          <p>My approach combines strong fundamentals, thoughtful architecture, and attention to the people who will use and maintain the product.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="section-heading">
+        <p>02 / Skills</p>
+        <h2>Technologies I work with.</h2>
+      </div>
+      <div class="skills-grid" id="skills-grid">
+        <article><span>01</span><h3>Java</h3><p>Core Java, OOP, collections, concurrency, and JVM fundamentals.</p></article>
+        <article><span>02</span><h3>Spring</h3><p>Spring Boot, REST APIs, Security, Data JPA, and microservices.</p></article>
+        <article><span>03</span><h3>Databases</h3><p>MySQL, PostgreSQL, SQL, indexing, and database design.</p></article>
+        <article><span>04</span><h3>Tools</h3><p>Git, Maven, Docker, Postman, Linux, and CI/CD workflows.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading">
+        <p>03 / Projects</p>
+        <h2>Selected work.</h2>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p>04 / Contact</p>
+      <h2>Let's build something <em>great.</em></h2>
+      <a id="contact-link" href="mailto:hello@example.com">hello@example.com <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span data-profile="name">Java Developer</span></p>
+    <div id="social-links"></div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog">
+    <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+    <p class="project-type">Project details</p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <div class="dialog-tech" id="dialog-tech"></div>
+  </dialog>
+
+  <dialog class="tech-dialog" id="tech-dialog">
+    <button class="tech-dialog-close" type="button" aria-label="Close technology details">×</button>
+    <p class="project-type">Technology</p>
+    <h2 id="tech-dialog-title"></h2>
+    <p id="tech-dialog-description"></p>
+  </dialog>
+
+  <script src="profile.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</body>
+</html>
