@@ -131,26 +131,90 @@ projectDialog.addEventListener("click", (event) => {
 
 const techDialog = document.getElementById("tech-dialog");
 const techDialogTitle = document.getElementById("tech-dialog-title");
-const techDialogDescription = document.getElementById("tech-dialog-description");
-const technologyDescriptions = {
-  "Java": "A strongly typed, object-oriented language used to build reliable backend services, desktop applications, and Android software.",
-  "Spring": "A Java ecosystem for creating maintainable applications and services.",
-  "Spring Boot": "A Java framework for rapidly creating production-ready REST APIs and backend applications.",
-  "PostgreSQL": "A powerful open-source relational database used for reliable structured data storage.",
-  "Spring MVC": "A Spring framework module for building web applications using model-view-controller architecture.",
-  "MySQL": "A widely used open-source relational database for managing application data.",
-  "Thymeleaf": "A server-side Java template engine for rendering dynamic HTML pages.",
-  "REST": "An architectural style for creating web APIs using standard HTTP methods.",
-  "Docker": "A containerization platform for consistent application packaging and deployment.",
-  "JUnit": "A Java testing framework for automated unit tests."
+const techDialogCode = document.getElementById("tech-dialog-code");
+const copyCodeButton = document.getElementById("copy-code-button");
+const technologyCode = {
+  "Java": `public record Task(Long id, String title, String status) {
+    public boolean isCompleted() {
+        return "DONE".equals(status);
+    }
+}`,
+  "Spring": `@Component
+public class TaskService {
+    public String welcome() {
+        return "Task management service is ready";
+    }
+}`,
+  "Spring Boot": `@RestController
+@RequestMapping("/api/tasks")
+public class TaskController {
+    @GetMapping
+    public List<Task> all() {
+        return taskRepository.findAll();
+    }
+}`,
+  "PostgreSQL": `CREATE TABLE tasks (
+  id BIGSERIAL PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'TODO'
+);
+
+INSERT INTO tasks (title)
+VALUES ('Create README');`,
+  "Spring MVC": `@Controller
+@RequestMapping("/tasks")
+public class TaskViewController {
+    @GetMapping
+    public String tasks(Model model) {
+        model.addAttribute("tasks", taskRepository.findAll());
+        return "tasks";
+    }
+}`,
+  "MySQL": `CREATE TABLE tasks (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  status VARCHAR(20) DEFAULT 'TODO'
+);
+
+INSERT INTO tasks (title) VALUES ('Create README');`,
+  "Thymeleaf": `<table>
+  <tr th:each="task : \${tasks}">
+    <td th:text="\${task.title}"></td>
+    <td th:text="\${task.status}"></td>
+  </tr>
+</table>`,
+  "REST": `GET    /api/tasks
+POST   /api/tasks
+PATCH  /api/tasks/{id}/status
+DELETE /api/tasks/{id}
+
+GET /api/tasks/1
+Accept: application/json`,
+  "Docker": `FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY target/task-management-api.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]`,
+  "JUnit": `@Test
+void taskIsCompleted() {
+    var task = new Task(1L, "Write tests", "DONE");
+    assertTrue(task.isCompleted());
+}`
 };
 
 projectsGrid.addEventListener("click", (event) => {
   const button = event.target.closest(".tags button");
   if (!button) return;
-  techDialogTitle.textContent = button.dataset.tech;
-  techDialogDescription.textContent = technologyDescriptions[button.dataset.tech] || `${button.dataset.tech} is a technology used in this project.`;
+  const technology = button.dataset.tech;
+  techDialogTitle.textContent = technology;
+  techDialogCode.textContent = technologyCode[technology] || `// Example code for ${technology}\n// Replace this with project-specific implementation.`;
   techDialog.showModal();
+});
+
+copyCodeButton.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(techDialogCode.textContent);
+  copyCodeButton.textContent = "Copied!";
+  setTimeout(() => { copyCodeButton.textContent = "Copy code"; }, 1500);
 });
 
 document.querySelector(".tech-dialog-close").addEventListener("click", () => techDialog.close());
