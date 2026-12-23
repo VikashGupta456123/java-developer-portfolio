@@ -20,6 +20,7 @@ public class SecurityConfig {
         http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
         http.authorizeHttpRequests(auth -> auth
             .requestMatchers("/h2-console/**").permitAll()
+            .requestMatchers("/", "/index.html", "/login.html", "/dashboard.html", "/*.css", "/*.js").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
             .requestMatchers(HttpMethod.PATCH, "/api/**").hasAnyRole("USER", "ADMIN")
             .requestMatchers(HttpMethod.POST, "/api/**").hasRole("ADMIN")

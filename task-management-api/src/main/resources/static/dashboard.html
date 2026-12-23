@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Task Dashboard</title>
+  <link rel="stylesheet" href="demo-auth.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <div>
+        <p class="eyebrow">Task Management API</p>
+        <h1>Demo dashboard</h1>
+      </div>
+      <button id="logout" type="button">Sign out</button>
+    </header>
+    <p class="notice">Demo account: <strong id="username"></strong>. This is a local application demo; do not enter real credentials.</p>
+    <section>
+      <h2>Projects</h2>
+      <div id="projects">Loading...</div>
+    </section>
+  </main>
+  <script src="dashboard.js"></script>
+  <script>
+    if (!sessionStorage.getItem("demoAuthorization")) {
+      window.location.replace("login.html");
+    }
+  </script>
+</body>
+</html>
