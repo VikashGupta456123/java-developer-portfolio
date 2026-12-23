@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 bin/
 obj/
+task-management-api/target/
